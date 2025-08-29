@@ -1,0 +1,53 @@
+.username-container {
+    display: flex;
+    flex-direction: column;
+    
+}
+.username-input-container{
+        width: 200px;
+       input{
+         margin-top: 3.5px;
+         width: inherit;
+         padding: 3.5px;
+       }
+    }
+
+
+.password-container{
+   display: flex;
+   flex-direction: column;
+}
+
+.password-input-container{
+    width: 200px;
+    input{
+        margin-top: 3.5px;
+        width: inherit;
+        padding: 2.5px;
+    }
+}
+
+.error-username{
+    p{
+        color: red;
+    }
+}
+.error-password{
+    p{
+        color: red;
+    }
+}
+.error-username-exist{
+    p{
+        color: red;
+    }
+}
+
+.button-container{
+    width: 200px;
+    text-align: center;
+   button{
+    width: 150px;
+     padding: 5px;
+   }
+}
