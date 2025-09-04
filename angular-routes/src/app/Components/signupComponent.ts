@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/forms"
 import { databaseService } from "../Services/databaseService";
+import { Router } from "@angular/router";
 
 @Component({
     selector:'signup', 
@@ -24,7 +25,7 @@ userService:databaseService;
 
 
 
-constructor(private dbService: databaseService){
+constructor(private dbService: databaseService, private route:Router){
 this.userService = this.dbService;
 
 
@@ -63,7 +64,10 @@ handleSignUp(event:Event):void {
     return;
    }else{
     this.createNewUser(this.createUserForm.get('username')?.value!, this.createUserForm.get('password')?.value!)
-   }
+    
+    
+      
+}
 }
 
 checkingForExistingUser(name:string):boolean{
@@ -72,8 +76,7 @@ return this.userService.checkForUser(name);
 
 createNewUser(name:string, password:string){
     this.userService.addUser(name, password);
-
-//send user to a different page
+    this.route.navigate([`/Home/${name}`]); 
 }
 
 }

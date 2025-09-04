@@ -12,34 +12,63 @@ import { Injectable } from "@angular/core";
 
 export class databaseService {
 
-private users:{username:string, password:string}[]=[
-    {username:"macy", password:"123"}
-];
+    private users: { username: string, password: string }[] = [
+        { username: "macy", password: "123" }
+    ];
 
-addUser(name:string, password:string):void{
-    this.users.push({username:name, password:password});
-    localStorage.setItem(name, JSON.stringify({username:name, password:password, success:"true"}));
-}
-
-checkForUser(name:string):boolean{
-    let doesUserExist = this.users.find((user) => user.username == name);
-    console.log(doesUserExist);
-    if (doesUserExist) {
-        return true;
+    addUser(name: string, password: string): void {
+        this.users.push({ username: name, password: password });
+        this.loginToken(name);
     }
-    return false;
-}
 
-loginUser(name:string, password:string):boolean{
-   let doesUserExist =  this.users.find((user)=>{
-        return user.username == name && user.password == password;
-    })
-
-    console.log(doesUserExist);
-    if(doesUserExist != null){
-        return true;
+    checkForUser(name: string): boolean {
+        let doesUserExist = this.users.find((user) => user.username == name);
+        
+        if (doesUserExist) {
+            return true;
+        }
+        return false;
     }
-    return false;
+
+    loginUser(name: string, password: string): boolean {
+        let doesUserExist = this.users.find((user) => {
+            return user.username == name && user.password == password;
+        })
+        if (doesUserExist != null) {
+            this.loginToken(name);
+            return true;
+        }
+        return false;
+    }
+
+    loginToken(username: string): void {
+
+        let tokenExist = JSON.parse(localStorage.getItem(username)!);
+        if (tokenExist == null) {
+            //create a new token 
+            let user = {
+                username: username,
+                loggedIn: true,
+                token: 'token'
+            };
+            localStorage.setItem(username, JSON.stringify(user));
+        } else {
+            //delete the old token
+            // localStorage.removeItem(username);
+            //modify token
+            tokenExist.loggedIn = true;
+            localStorage.setItem(username, JSON.stringify(tokenExist));
+        }
+
 }
+
+
+    logoutToken(username: string): void {
+        let tokenExist = JSON.parse(localStorage.getItem(username)!);
+        tokenExist.loggedIn = false;
+        //    localStorage.removeItem(username);
+        localStorage.setItem(username, JSON.stringify(tokenExist));
+    }
+
 
 }

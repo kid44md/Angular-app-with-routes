@@ -1,0 +1,13 @@
+header{
+    nav{
+        width: 400px;
+        display: flex;
+        justify-content: space-around;
+    }
+    a{
+        text-decoration: none;
+    }
+    a:hover{
+        text-decoration: underline;
+    }
+}

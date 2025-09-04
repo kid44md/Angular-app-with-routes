@@ -1,0 +1,44 @@
+.username-container{
+    label{
+        display: flex;
+    }
+    input{
+        margin-top: 5.5px;
+         padding: 3.5px;
+    }
+}
+
+.password-container{
+    margin-top: 5.5px;
+    label{
+        display: flex;
+    }
+    input{
+        margin-top: 5.5px;
+         padding: 3.5px;
+    }
+}
+.error-username{
+    p{
+        color: red;
+    }
+}
+.error-password{
+    p{
+        color: red;
+    }
+}
+.error-no-user{
+    p{
+        color: red;
+    }
+}
+
+.button-container{
+    width: 200px;
+    text-align: center;
+   button{
+    width: 120px;
+     padding: 5px;
+   }
+}

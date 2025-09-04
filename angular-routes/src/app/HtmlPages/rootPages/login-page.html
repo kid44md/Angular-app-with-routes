@@ -1,21 +1,40 @@
 <main>
+  <div>
     <h1>login</h1>
-
-
-    <div>
-        <div>
-            <form action="">
-                <div>
-                </div>
-                <div>
-
-                </div>
-                <div>
-
-                </div>
-            </form>
+    <div class="form-container">
+      <form  #loginForm="ngForm">
+        <div class="username-container">
+          <label for="Username">Username:</label>
+          <input type="text" name="Username" id="Username-input" placeholder="Enter username"[(ngModel)]="username" required  #name="ngModel">
+        @if(name.invalid && (name.touched || name.dirty)){
+           @if(name.hasError('required')){
+             <div class="error-username">
+                <p>Username is required</p>
+             </div>
+           }
+        }
         </div>
+        <div class="password-container">
+          <label for="Password">Password:</label>
+          <input type="text" name="Password" id="Password-input" placeholder="Enter password" [(ngModel)]="password" required  #pass="ngModel">
+         @if(pass.invalid && (pass.touched || pass.dirty)){
+           @if(pass.hasError('required')){
+             <div  class="error-password">
+                <p>Password is required</p>
+             </div>
+           }
+        }
+        </div>
+        <br>
+        <div class="button-container">
+          <button [disabled]="loginForm.invalid" type="submit" (click)="login($event)">Login</button>
+        </div>
+        @if(noUser){
+            <div class="error-no-user">
+                <p>Username does not exist</p>
+            </div>
+        }
+      </form>
     </div>
-
-    <button type="submit" (click)="login($event)">Log In</button>
+  </div>
 </main>
